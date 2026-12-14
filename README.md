@@ -41,3 +41,14 @@ bun run build
 ## 免責聲明
 
 本專案僅供研究與教育用途。歷史回測不代表未來表現，不構成投資建議。投資有風險，請自行評估。
+
+## Update 機制
+
+「ETF觀測」空間是開發主線，TWETF repo 是公開鏡像，同步方式如下：
+
+1. **偵測**：Muse 端 hook 每 30 分鐘比對空間原始碼與上次 push 的檔案雜湊（`scripts/twetf-sync.py --check`），有變更才喚醒同步工作，沒變更保持安靜。
+2. **打包**：`scripts/twetf-sync.py --push` 把空間原始碼複製到 repo 套件（保留 README、.gitignore、docs），排除資料庫、快取、node_modules 與環境變數，push 前做密鑰掃描。
+3. **上傳**：只 push 有變更的檔案到 `main`，commit 訊息列出變更檔案；成功後記錄 commit SHA 與檔案雜湊，作為下次比對基準。
+4. **手動觸發**：隨時對 Muse 說「同步 TWETF」，或在本機執行 `python3 scripts/twetf-sync.py --push`（需 Muse GitHub 連接器環境）。
+
+注意：刪除檔案不會自動同步到 repo（push 機制不支援刪除），需人工處理並在 commit 訊息註明。
