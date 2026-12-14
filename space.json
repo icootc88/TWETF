@@ -1,0 +1,13 @@
+{
+  "description": "A Taiwan ETF observation dashboard for tracking 0050, 006208, 0056, 00878, 00919, 00713, and 00406A, including comparison metrics and staged buy-zone monitoring.",
+  "entry": "client/dist/index.html",
+  "name": "ETF觀測",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "etfguan-ce",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ]
+}
